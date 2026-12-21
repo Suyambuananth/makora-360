@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #2d4931;
+  --color-forest-deep: #1e3221;
+  --color-forest-soft: #3a5d3f;
+  --color-cream: #f3eadb;
+  --color-cream-light: #f9f4eb;
+  --color-cream-deep: #e6d8c3;
+  --color-coral: #ff7f50;
+  --color-coral-hover: #f26c3b;
+  --color-ink: #1b241d;
+  --color-ink-muted: #525f54;
+  --color-surface: #ffffff;
+
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+}
+
+:root {
+  --forest: #2d4931;
+  --forest-deep: #1e3221;
+  --cream: #f3eadb;
+  --cream-light: #f9f4eb;
+  --coral: #ff7f50;
+  --ink: #1b241d;
+  --ink-muted: #525f54;
+}
+
+html {
+  background-color: #f3eadb;
+  color: #1b241d;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #f3eadb;
+  color: #1b241d;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3eadb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(45, 73, 49, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2d4931;
+}
+
+/* Desktop custom cursor hide native pointer on fine pointers when active */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Selection styling */
+::selection {
+  background-color: #ff7f50;
+  color: #1b241d;
+}
+
+/* Lenis smooth scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Editorial card shadow */
+.studio-shadow {
+  box-shadow: 0 22px 55px -28px rgba(27, 36, 29, 0.22);
+}
+
+.studio-shadow-sm {
+  box-shadow: 0 12px 30px -18px rgba(27, 36, 29, 0.18);
+}
+
+/* Subtle paper grain overlay (very low opacity, tactile studio feel) */
+.paper-grain {
+  background-image: radial-gradient(rgba(27, 36, 29, 0.045) 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
+}
+
+/* Marquee animation for brand strip */
+@keyframes makora-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-makora-marquee {
+  animation: makora-marquee 30s linear infinite;
+}
+
+.animate-makora-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-makora-marquee {
+    animation: none;
+  }
+}
